@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Simulador interativo para calcular sua pegada ambiental e descobrir como contribuir com um planeta mais sustentável.">
+    <meta name="program" content="agrinho">
+    <meta name="theme-color" content="#2d5a27">
+    <meta name="author" content="Simulador Ambiental">
+    <title>PegadaVerde | Sustentabilidade Agrinho</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="header" role="banner">
+        <div class="container">
+            <div class="logo-container">
+                <i class="fas fa-leaf logo-icon"></i>
+                <h1 class="logo">PegadaVerde</h1>
+            </div>
+            <p class="tagline">Descubra como seus hábitos impactam o planeta e aprenda a fazer a diferença</p>
+        </div>
+    </header>
+
+    <main class="main container" id="main-content">
+        <section class="quiz-section" id="quizSection" aria-labelledby="quizTitle">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-chart-line card-icon"></i>
+                    <h2 id="quizTitle">Simule sua pegada ecológica</h2>
+                </div>
+                <p class="description">Responda com sinceridade as perguntas abaixo. O sistema calculará seu impacto ambiental e fornecerá recomendações personalizadas.</p>
+                
+                <form id="environmentalForm" novalidate>
+                    <fieldset class="question-group">
+                        <legend>
+                            <i class="fas fa-car"></i>
+                            1. Como você se desloca na maior parte do tempo?
+                        </legend>
+                        <div class="options">
+                            <label class="option-radio">
+                                <input type="radio" name="transporte" value="0" required>
+                                <span class="option-text">A pé, bicicleta ou transporte público (baixo impacto)</span>
+                            </label>
+                            <label class="option-radio">
+                                <input type="radio" name="transporte" value="30">
+                                <span class="option-text">Carro particular (combustível fóssil)</span>
+                            </label>
+                            <label class="option-radio">
+                                <input type="radio" name="transporte" value="15">
+                                <span class="option-text">Carro elétrico / híbrido ou carona compartilhada</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="question-group">
+                        <legend>
+                            <i class="fas fa-tint"></i>
+                            2. Qual é o seu consumo médio de água em casa?
+                        </legend>
+                        <div class="options">
+                            <label class="option-radio">
+                                <input type="radio" name="agua" value="5" required>
+                                <span class="option-text">Economizo: banhos rápidos, torneiras fechadas ao ensaboar</span>
+                            </label>
+                            <label class="option-radio">
+                                <input type="radio" name="agua" value="25">
+                                <span class="option-text">Uso moderado, mas às vezes desperdiço</span>
+                            </label>
+                            <label class="option-radio">
+                                <input type="radio" name="agua" value="45">
+                                <span class="option-text">Consumo elevado (banhos longos, mangueira ligada sem necessidade)</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="question-group">
+                        <legend>
+                            <i class="fas fa-utensils"></i>
+                            3. Como você lida com o desperdício de alimentos?
+                        </legend>
+                        <div class="options">
+                            <label class="option-radio">
+                                <input type="radio" name="alimentos" value="5" required>
+                                <span class="option-text">Quase zero desperdício (aproveitamento integral dos alimentos)</span>
+                            </label>
+                            <label class="option-radio">
+                                <input type="radio" name="alimentos" value="25">
+                                <span class="option-text">Desperdício ocasional</span>
+                            </label>
+                            <label class="option-radio">
+                                <input type="radio" name="alimentos" value="45">
+                                <span class="option-text">Descarte frequente de comida</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="question-group">
+                        <legend>
+                            <i class="fas fa-bolt"></i>
+                            4. Quais são seus hábitos de consumo de energia elétrica?
+                        </legend>
+                        <div class="options">
+                            <label class="option-radio">
+                                <input type="radio" name="energia" value="5" required>
+                                <span class="option-text">Eficiente: aparelhos desligados da tomada, uso de LED</span>
+                            </label>
+                            <label class="option-radio">
+                                <input type="radio" name="energia" value="30">
+                                <span class="option-text">Médio: às vezes deixo luzes acesas sem necessidade</span>
+                            </label>
+                            <label class="option-radio">
+                                <input type="radio" name="energia" value="50">
+                                <span class="option-text">Alto consumo: ar-condicionado sempre ligado.</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="question-group">
+                        <legend>
+                            <i class="fas fa-recycle"></i>
+                            5. Qual a sua atitude em relação à reciclagem?
+                        </legend>
+                        <div class="options">
+                            <label class="option-radio">
+                                <input type="radio" name="reciclagem" value="5" required>
+                                <span class="option-text">Sempre separo resíduos e reciclo corretamente</span>
+                            </label>
+                            <label class="option-radio">
+                                <input type="radio" name="reciclagem" value="25">
+                                <span class="option-text">Às vezes separo, mas sem critério definido</span>
+                            </label>
+                            <label class="option-radio">
+                                <input type="radio" name="reciclagem" value="40">
+                                <span class="option-text">Não reciclo ou descarto tudo no mesmo lixo</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="calcBtn">
+                            <i class="fas fa-calculator"></i>
+                            Calcular minha pegada
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="resetBtn">
+                            <i class="fas fa-undo-alt"></i>
+                            Refazer simulação
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="resultSection" class="result-section" aria-live="polite" style="display: none;">
+            <div class="card result-card">
+                <div class="card-header">
+                    <i class="fas fa-chart-bar card-icon"></i>
+                    <h2>Resultado da sua Pegada Ambiental</h2>
+                </div>
+                <div id="resultContent">
+
+                </div>
+                <button id="backToQuiz" class="btn btn-outline">
+                    <i class="fas fa-arrow-left"></i>
+                    Responder novamente
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
